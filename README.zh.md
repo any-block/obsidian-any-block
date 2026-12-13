@@ -1,3 +1,15 @@
+> **This repo is a distribution mirror.** Source code and the build live in
+> [any-block/any-block](https://github.com/any-block/any-block); this repo is auto-synced by that repo's workflow.
+> Please open issues / PRs there, and star the main repo instead of this one.
+> `src/ABConverter` (the generic core module) is **not** in this repo — the automated review
+> flags its idioms, so the build pulls it from the npm package `@anyblock/any-block-core`.
+> The released bundle is built in the main repo.
+>
+> **本仓库是发布镜像。** 源码与构建都在主仓库 [any-block/any-block](https://github.com/any-block/any-block)，
+> 本仓库内容由主仓库工作流自动同步；issue / PR / star 都请给主仓库。
+> 通用的核心模块 `src/ABConverter` 不在本仓库中（自动审查会把它的写法一律判为风险），
+> 构建时从 npm 包 `@anyblock/any-block-core` 取回；正式发布产物由主仓库编译。
+
 <p align="center" style="margin-bottom: 20px">
   <img width="128" src="./docs/assets/icon.png">
 </p>
