@@ -1,0 +1,32 @@
+# vscode
+.vscode 
+
+# Intellij
+*.iml
+.idea
+
+# npm
+node_modules
+
+# Don't include the compiled main.js file in the repo.
+# They should be uploaded to GitHub releases instead.
+main.js
+main-min.js
+styles.css
+main.css
+
+# Exclude sourcemaps
+*.map
+
+# obsidian
+data.json
+
+# Exclude macOS Finder (System Explorer) View States
+.DS_Store
+
+# Other
+/src/CodeMirror
+/src/Pro
+
+# 镜像目录（由 .github/scripts/prepare-mirror.mjs 生成，用于同步到独立仓库）
+/.mirror
