@@ -1,14 +1,31 @@
-> **This repo is a distribution mirror.** Source code and the build live in
-> [any-block/any-block](https://github.com/any-block/any-block); this repo is auto-synced by that repo's workflow.
-> Please open issues / PRs there, and star the main repo instead of this one.
-> `src/ABConverter` (the generic core module) is **not** in this repo — the automated review
-> flags its idioms, so the build pulls it from the npm package `@anyblock/any-block-core`.
-> The released bundle is built in the main repo.
+> **This repo is the distribution repo for the Obsidian plugin.** Development and the release
+> build happen in the main repo [any-block/any-block](https://github.com/any-block/any-block); the contents here are synced
+> from it. Please open issues / PRs there, and star the main repo instead of this one.
 >
-> **本仓库是发布镜像。** 源码与构建都在主仓库 [any-block/any-block](https://github.com/any-block/any-block)，
-> 本仓库内容由主仓库工作流自动同步；issue / PR / star 都请给主仓库。
-> 通用的核心模块 `src/ABConverter` 不在本仓库中（自动审查会把它的写法一律判为风险），
-> 构建时从 npm 包 `@anyblock/any-block-core` 取回；正式发布产物由主仓库编译。
+> Compared with the main repo, two things differ:
+>
+> - Code unrelated to the Obsidian version (VuePress, Markdown-it, the web App, …) is not included,
+>   so Obsidian's automatic review only has to cover what actually ships with the plugin.
+> - The shared core module `src/ABConverter` is not inlined as source but consumed from its published
+>   npm package `@anyblock/any-block-core`. The plugin review rules expect Obsidian's own APIs (e.g.
+>   `sanitizeHTMLToDom` instead of `innerHTML`); a module that also runs outside Obsidian
+>   (Markdown-it, the web app) cannot use those, and as an npm dependency it keeps its own style.
+>
+> The released `main.js` is still built in the main repo.
+>
+> **本仓库是 Obsidian 版的发布仓库。** 开发与构建都在主仓库 [any-block/any-block](https://github.com/any-block/any-block)，
+> 这里的内容由主仓库的工作流自动同步；issue / PR 请提到主仓库，star 也请给主仓库。
+>
+> 相比主仓库有两处不同：
+>
+> - 去除了 VuePress、Markdown-it、网页版 App 等与 Obsidian 版无关的代码，Obsidian 的自动审查
+>   因此只需要覆盖插件本身。
+> - 通用核心模块 `src/ABConverter` 不再以源码形式放在仓库里，改为依赖它发布的 npm 包
+>   `@anyblock/any-block-core`。插件的审查规则默认使用 Obsidian 提供的 API（例如用 `sanitizeHTMLToDom`
+>   代替 `innerHTML`），而这个模块还要跑在 Markdown-it、网页版等非 Obsidian 环境里、用不了
+>   这些 API；作为 npm 依赖它保留自己的写法。
+>
+> 正式发布的 `main.js` 仍由主仓库编译。
 
 <p align="center" style="margin-bottom: 20px">
   <img width="128" src="./docs/assets/icon.png">
